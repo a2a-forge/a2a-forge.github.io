@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A2A Forge — PHP SDK for the Agent2Agent Protocol</title>
+    <meta name="description" content="A modular, framework-independent PHP SDK for Google's Agent2Agent (A2A) protocol. Build interoperable AI agents with PHP.">
+    <meta name="author" content="A2A Forge contributors">
+    <link rel="canonical" href="https://a2a-forge.github.io/">
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <meta property="og:title" content="A2A Forge — PHP SDK for the Agent2Agent Protocol">
+    <meta property="og:description" content="A modular, framework-independent PHP SDK for Google's Agent2Agent (A2A) protocol. Build interoperable AI agents with PHP.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://a2a-forge.github.io/">
+    <meta property="og:image" content="https://a2a-forge.github.io/assets/images/a2a-forge-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@a2a_forge">
+</head>
+<body>
+    <a class="skip-link" href="#content">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo-link" href="/" aria-label="A2A Forge home">
+                <img src="/assets/images/a2a-forge-logo.png" alt="A2A Forge" class="logo">
+                <span class="wordmark">A2A Forge</span>
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="#get-started">Get Started</a></li>
+                    <li><a href="#architecture">Architecture</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="https://a2a-forge.github.io/php-sdk/" target="_blank" rel="noopener">Documentation</a></li>
+                    <li><a href="https://github.com/a2a-forge/php-sdk" target="_blank" rel="noopener">GitHub</a></li>
+                </ul>
+                <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+                    <span class="hamburger"></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="content">
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <h1>Build interoperable AI agents with PHP.</h1>
+                    <p class="hero-lede">A modular, framework-independent PHP SDK for Google's Agent2Agent (A2A) protocol. Connect PHP applications to the growing ecosystem of interoperable AI agents.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#get-started">Get Started</a>
+                        <a class="btn btn-outline" href="https://github.com/a2a-forge/php-sdk" target="_blank" rel="noopener">View on GitHub</a>
+                        <a class="btn btn-outline" href="#packages">View Packages</a>
+                    </div>
+                    <div class="hero-stats">
+                        <span class="stat"><strong>5</strong> Composer packages</span>
+                        <span class="stat"><strong>PHP 8.3+</strong> required</span>
+                        <span class="stat"><strong>MIT</strong> licensed</span>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <img src="/assets/images/a2a-forge-logo.png" alt="A2A Forge logo" class="hero-logo">
+                </div>
+            </div>
+        </section>
+
+        <section class="problem-solution" id="problem-solution">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <h2>Why A2A Forge</h2>
+                        <p>AI agents should be able to talk to each other regardless of what framework, language, or internal architecture they use. Google's Agent2Agent (A2A) protocol provides that common language — but PHP applications need infrastructure to participate.</p>
+                        <p>A2A Forge is that infrastructure. It is a protocol SDK, not a complete agent framework. It handles the protocol layer — message framing, task state transitions, Agent Card discovery, streaming delivery, and durable task storage — so your application can focus on agent behavior.</p>
+                        <p>Your agent execution can be implemented with deterministic business logic, existing services, external systems, LLM-powered executors, or any other agent framework. A2A Forge does not provide model intelligence and does not require a specific LLM provider.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="architecture" id="architecture">
+            <div class="container">
+                <h2>Modular Architecture</h2>
+                <p>A2A Forge is distributed as five independently installable Composer packages. Core is the foundation — every other package builds on it, and no package depends on another integration package (no cycles).</p>
+                <div class="architecture-diagram">
+                    <div class="package-box core">
+                        <h3>a2a-forge/core</h3>
+                        <p>Protocol types, task lifecycle, execution contracts — the foundation every other package builds on.</p>
+                        <span class="dep-badge">No runtime dependencies beyond PHP ≥ 8.3</span>
+                    </div>
+                    <div class="package-col">
+                        <div class="package-box client-http">
+                            <h3>a2a-forge/client-http</h3>
+                            <p>Bounded PSR-18 HTTP transport with per-request timeouts, response-size limits, and redirect policy.</span>
+                            <span class="dep-badge">Depends on core</span>
+                        </div>
+                        <div class="package-box client">
+                            <h3>a2a-forge/client</h3>
+                            <p>Native JSON-RPC A2A protocol client with Agent Card discovery.</span>
+                            <span class="dep-badge">Depends on core, client-http</span>
+                        </div>
+                        <div class="package-box storage-sqlite">
+                            <h3>a2a-forge/storage-sqlite</h3>
+                            <p>Durable PDO-SQLite task store with atomic claiming, leasing, and WAL mode.</span>
+                            <span class="dep-badge">Depends on core</span>
+                        </div>
+                        <div class="package-box mezzio">
+                            <h3>a2a-forge/mezzio</h3>
+                            <p>Mezzio/PSR-15 server integration: protocol handlers, Agent Card endpoint, routes.</span>
+                            <span class="dep-badge">Depends on core</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="architecture-note">
+                    Install only the packages you need. Core is the only required dependency; every other package is optional.
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="container">
+                <h2>Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Modular Composer packages</h3>
+                        <p>Install only what you need. Each package is independently versioned and distributed.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Framework-independent core</h3>
+                        <p>CORE has zero runtime dependencies beyond PHP — no framework, no PSR, no HTTP client, no persistence layer.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Client-side A2A communication</h3>
+                        <p>Native JSON-RPC protocol client with Agent Card discovery and state mapping.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Bounded HTTP transport</h3>
+                        <p>PSR-18 transport with enforced per-request timeouts, response-size limits, and redirect policy.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Durable SQLite storage</h3>
+                        <p>PDO-SQLite task store with atomic claiming, leasing, and WAL mode.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Mezzio server integration</h3>
+                        <p>PSR-15 handlers, Agent Card endpoint, and route registration for serving A2A agents.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="get-started" id="get-started">
+            <div class="container">
+                <h2>Get Started</h2>
+                <p>Install the packages you need through Composer. Each package resolves its transitive dependencies automatically.</p>
+                <pre><code>composer require a2a-forge/client:^1.0</code></pre>
+                <p>Installing <code>a2a-forge/client</code> automatically brings in <code>a2a-forge/client-http</code> and <code>a2a-forge/core</code>.</p>
+                <div class="get-started-links">
+                    <a class="btn btn-primary" href="https://a2a-forge.github.io/php-sdk/getting-started/" target="_blank" rel="noopener">Installation Guide</a>
+                    <a class="btn btn-outline" href="https://a2a-forge.github.io/php-sdk/getting-started/quick-start/" target="_blank" rel="noopener">Quick Start</a>
+                    <a class="btn btn-outline" href="https://a2a-forge.github.io/php-sdk/getting-started/first-agent/" target="_blank" rel="noopener">First Agent</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="code-example">
+            <div class="container">
+                <h2>Code Example</h2>
+                <p>A minimal agent executor using A2A Forge core:</p>
+                <pre><code class="language-php">&lt;?php
+
+use A2aForge\Core\A2aMessage;
+use A2aForge\Core\A2aTaskState;
+use A2aForge\Core\AgentExecutorInterface;
+use A2aForge\Core\ExecutionRequest;
+use A2aForge\Core\ExecutionResult;
+use A2aForge\Core\InMemoryTaskStore;
+use A2aForge\Core\TaskExecutionService;
+
+final class EchoExecutor implements AgentExecutorInterface
+{
+    public function execute(ExecutionRequest $request): ExecutionResult
+    {
+        return new ExecutionResult(
+            taskId: $request-&gt;taskId ?? '',
+            contextId: $request-&gt;message-&gt;contextId,
+            state: A2aTaskState::Completed,
+            messages: [A2aMessage::text($request-&gt;message-&gt;plainText(), $request-&gt;message-&gt;contextId)],
+        );
+    }
+}
+
+$service = new TaskExecutionService(
+    executor: new EchoExecutor(),
+    tasks: new InMemoryTaskStore(),
+    listener: null,
+    agentId: 'echo-agent',
+);
+
+$result = $service-&gt;run(new ExecutionRequest(
+    message: A2aMessage::text('hello', 'ctx-1'),
+    taskId: null,
+));</code></pre>
+                <p class="example-note">This example uses the released <code>1.0.0</code> public APIs. <code>TaskExecutionService</code> handles task lifecycle, state transitions, and persistence — your executor only implements <code>AgentExecutorInterface::execute()</code>.</p>
+            </div>
+        </section>
+
+        <section class="packages" id="packages">
+            <div class="container">
+                <h2>Packages</h2>
+                <p>Five independently installable Composer packages. Install only what you need.</p>
+                <div class="package-list">
+                    <div class="package-item">
+                        <div class="package-info">
+                            <h3>a2a-forge/core</h3>
+                            <p>Protocol types, task lifecycle, execution contracts — the foundation every other package builds on.</p>
+                            <span class="package-meta">PHP ≥ 8.3 only · Zero runtime dependencies</span>
+                        </div>
+                        <div class="package-links">
+                            <a class="btn btn-small" href="https://packagist.org/packages/a2a-forge/core" target="_blank" rel="noopener">Packagist</a>
+                            <a class="btn btn-small" href="https://a2a-forge.github.io/php-sdk/packages/core/" target="_blank" rel="noopener">Docs</a>
+                            <a class="btn btn-small" href="https://github.com/a2a-forge/core" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="package-item">
+                        <div class="package-info">
+                            <h3>a2a-forge/client-http</h3>
+                            <p>Bounded PSR-18 HTTP transport with timeouts, size limits, and redirect policy.</p>
+                            <span class="package-meta">Depends on core · Guzzle ^7.10 · PSR</span>
+                        </div>
+                        <div class="package-links">
+                            <a class="btn btn-small" href="https://packagist.org/packages/a2a-forge/client-http" target="_blank" rel="noopener">Packagist</a>
+                            <a class="btn btn-small" href="https://a2a-forge.github.io/php-sdk/packages/client-http/" target="_blank" rel="noopener">Docs</a>
+                            <a class="btn btn-small" href="https://github.com/a2a-forge/client-http" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="package-item">
+                        <div class="package-info">
+                            <h3>a2a-forge/client</h3>
+                            <p>Native JSON-RPC A2A protocol client with Agent Card discovery.</p>
+                            <span class="package-meta">Depends on core, client-http · PSR</span>
+                        </div>
+                        <div class="package-links">
+                            <a class="btn btn-small" href="https://packagist.org/packages/a2a-forge/client" target="_blank" rel="noopener">Packagist</a>
+                            <a class="btn btn-small" href="https://a2a-forge.github.io/php-sdk/packages/client/" target="_blank" rel="noopener">Docs</a>
+                            <a class="btn btn-small" href="https://github.com/a2a-forge/client" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="package-item">
+                        <div class="package-info">
+                            <h3>a2a-forge/storage-sqlite</h3>
+                            <p>Durable PDO-SQLite task store with atomic claiming, leasing, and WAL mode.</p>
+                            <span class="package-meta">Depends on core · ext-pdo, ext-pdo_sqlite</span>
+                        </div>
+                        <div class="package-links">
+                            <a class="btn btn-small" href="https://packagist.org/packages/a2a-forge/storage-sqlite" target="_blank" rel="noopener">Packagist</a>
+                            <a class="btn btn-small" href="https://a2a-forge.github.io/php-sdk/packages/storage-sqlite/" target="_blank" rel="noopener">Docs</a>
+                            <a class="btn btn-small" href="https://github.com/a2a-forge/storage-sqlite" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="package-item">
+                        <div class="package-info">
+                            <h3>a2a-forge/mezzio</h3>
+                            <p>Mezzio/PSR-15 server integration: protocol handlers, Agent Card endpoint, routes.</p>
+                            <span class="package-meta">Depends on core · Mezzio ^3.23 · laminas-diactoros ^3.8 · PSR</span>
+                        </div>
+                        <div class="package-links">
+                            <a class="btn btn-small" href="https://packagist.org/packages/a2a-forge/mezzio" target="_blank" rel="noopener">Packagist</a>
+                            <a class="btn btn-small" href="https://a2a-forge.github.io/php-sdk/packages/mezzio/" target="_blank" rel="noopener">Docs</a>
+                            <a class="btn btn-small" href="https://github.com/a2a-forge/mezzio" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="resources" id="resources">
+            <div class="container">
+                <h2>Documentation &amp; Resources</h2>
+                <div class="resource-grid">
+                    <div class="resource-card">
+                        <h3>Documentation</h3>
+                        <p>Full technical documentation, guides, and API reference.</p>
+                        <a href="https://a2a-forge.github.io/php-sdk/" target="_blank" rel="noopener">View Documentation →</a>
+                    </div>
+                    <div class="resource-card">
+                        <h3>Installation</h3>
+                        <p>Composer installation instructions for all five packages.</p>
+                        <a href="https://a2a-forge.github.io/php-sdk/getting-started/installation/" target="_blank" rel="noopener">Installation Guide →</a>
+                    </div>
+                    <div class="resource-card">
+                        <h3>Architecture</h3>
+                        <p>Five-package design, dependency graph, and extension points.</p>
+                        <a href="https://a2a-forge.github.io/php-sdk/concepts/architecture/" target="_blank" rel="noopener">Architecture →</a>
+                    </div>
+                    <div class="resource-card">
+                        <h3>Contributing</h3>
+                        <p>Report issues, request features, and contribute improvements.</p>
+                        <a href="https://github.com/a2a-forge/php-sdk" target="_blank" rel="noopener">Contribute on GitHub →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <img src="/assets/images/a2a-forge-logo.png" alt="A2A Forge" class="footer-logo">
+                <span class="footer-wordmark">A2A Forge</span>
+            </div>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="https://github.com/a2a-forge/php-sdk" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://a2a-forge.github.io/php-sdk/" target="_blank" rel="noopener">Documentation</a></li>
+                    <li><a href="https://packagist.org/packages/a2a-forge/core" target="_blank" rel="noopener">Packagist</a></li>
+                    <li><a href="https://github.com/a2a-forge/php-sdk/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li>
+                </ul>
+            </nav>
+            <p class="footer-copy">© A2A Forge contributors. Licensed under MIT.</p>
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js"></script>
+</body>
+</html>
