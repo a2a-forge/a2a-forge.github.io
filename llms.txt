@@ -32,6 +32,7 @@ Installing `a2a-forge/client` automatically brings in `a2a-forge/client-http` an
 
 - Organization homepage: https://a2a-forge.github.io/
 - SDK documentation: https://a2a-forge.github.io/php-sdk/
+- Impressum (legal notice): https://a2a-forge.github.io/impressum.html
 - Canonical repository: https://github.com/a2a-forge/php-sdk
 - Issues: https://github.com/a2a-forge/php-sdk/issues
 - License: MIT
