@@ -73,7 +73,7 @@
             <div class="container hero-inner">
                 <div class="hero-content">
                     <h1>Build interoperable AI agents with PHP.</h1>
-                    <p class="hero-lede">A modular, framework-independent PHP SDK for Google's Agent2Agent (A2A) protocol. Connect PHP applications to the growing ecosystem of interoperable AI agents.</p>
+                    <p class="hero-lede">A modular, framework-independent PHP SDK for Google's Agent2Agent (A2A) protocol. Connect PHP applications to agents built with different languages, frameworks, and AI platforms — without locking your application into a specific agent framework or LLM provider.</p>
                     <div class="hero-actions">
                         <a class="btn btn-primary" href="#get-started">Get Started</a>
                         <a class="btn btn-outline" href="https://github.com/a2a-forge/php-sdk" target="_blank" rel="noopener">View on GitHub</a>
@@ -97,7 +97,8 @@
                     <div class="col">
                         <h2>Why A2A Forge</h2>
                         <p>AI agents should be able to talk to each other regardless of what framework, language, or internal architecture they use. Google's Agent2Agent (A2A) protocol provides that common language — but PHP applications need infrastructure to participate.</p>
-                        <p>A2A Forge is that infrastructure. It is a protocol SDK, not a complete agent framework. It handles the protocol layer — message framing, task state transitions, Agent Card discovery, streaming delivery, and durable task storage — so your application can focus on agent behavior.</p>
+                        <p>A2A Forge is that infrastructure. It is a protocol SDK, not a complete agent framework. It handles the protocol layer — message framing, task state transitions, Agent Card discovery, task lifecycle and artifact update delivery, and durable task storage — so your application can focus on agent behavior.</p>
+                        <p class="streaming-note"><strong>Streaming note:</strong> Streaming currently supports artifact updates. Conversational message streaming is not yet implemented.</p>
                         <p>Your agent execution can be implemented with deterministic business logic, existing services, external systems, LLM-powered executors, or any other agent framework. A2A Forge does not provide model intelligence and does not require a specific LLM provider.</p>
                     </div>
                 </div>
@@ -175,6 +176,39 @@
             </div>
         </section>
 
+        <section class="engineering" id="engineering">
+            <div class="container">
+                <h2>Built for reliable agent communication</h2>
+                <p>A2A Forge is designed around explicit, testable protocol behavior — not vague promises.</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Framework-independent core</h3>
+                        <p>Core has zero runtime dependencies beyond PHP ≥ 8.3 — no framework, no PSR, no HTTP client, no persistence layer.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Bounded HTTP transport</h3>
+                        <p>PSR-18 transport with enforced per-request timeouts, response-size limits, and redirect policy.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Explicit task lifecycle</h3>
+                        <p>Nine-state task lifecycle with legal transitions, state handling, and durable storage.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Durable SQLite storage</h3>
+                        <p>PDO-SQLite task store with atomic claiming, leasing, and WAL mode.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Independent Composer packages</h3>
+                        <p>Five independently versioned packages — install only what you need.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Agent Card discovery</h3>
+                        <p>Native JSON-RPC client with Agent Card discovery for cross-platform agent communication.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="get-started" id="get-started">
             <div class="container">
                 <h2>Get Started</h2>
@@ -227,7 +261,7 @@ $result = $service-&gt;run(new ExecutionRequest(
     message: A2aMessage::text('hello', 'ctx-1'),
     taskId: null,
 ));</code></pre>
-                <p class="example-note">This example uses the released <code>1.0.0</code> public APIs. <code>TaskExecutionService</code> handles task lifecycle, state transitions, and persistence — your executor only implements <code>AgentExecutorInterface::execute()</code>.</p>
+                <p class="example-note">This example uses the released <code>1.0.1</code> public APIs. <code>TaskExecutionService</code> handles task lifecycle, state transitions, and persistence — your executor only implements <code>AgentExecutorInterface::execute()</code>.</p>
             </div>
         </section>
 
