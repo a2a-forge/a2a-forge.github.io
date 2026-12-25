@@ -25,4 +25,4 @@ https://a2a-forge.github.io/php-sdk/
 
 ## License
 
-MIT License — see `LICENSE`.
+Apache-2.0 — see `LICENSE`.
