@@ -23,7 +23,7 @@ A2A Forge is a protocol SDK, not a complete agent framework. It provides protoco
 ## Installation
 
 ```bash
-composer require a2a-forge/client:^1.0
+composer require a2a-forge/client:^2.0
 ```
 
 Installing `a2a-forge/client` automatically brings in `a2a-forge/client-http` and `a2a-forge/core`.

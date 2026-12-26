@@ -213,7 +213,7 @@
             <div class="container">
                 <h2>Get Started</h2>
                 <p>Install the packages you need through Composer. Each package resolves its transitive dependencies automatically.</p>
-                <pre><code>composer require a2a-forge/client:^1.0</code></pre>
+                <pre><code>composer require a2a-forge/client:^2.0</code></pre>
                 <p>Installing <code>a2a-forge/client</code> automatically brings in <code>a2a-forge/client-http</code> and <code>a2a-forge/core</code>.</p>
                 <div class="get-started-links">
                     <a class="btn btn-primary" href="https://a2a-forge.github.io/php-sdk/getting-started/" target="_blank" rel="noopener">Installation Guide</a>
@@ -229,23 +229,24 @@
                 <p>A minimal agent executor using A2A Forge core:</p>
                 <pre><code class="language-php">&lt;?php
 
-use A2aForge\Core\A2aMessage;
-use A2aForge\Core\A2aTaskState;
 use A2aForge\Core\AgentExecutorInterface;
+use A2aForge\Core\ExecutionEventSink;
 use A2aForge\Core\ExecutionRequest;
 use A2aForge\Core\ExecutionResult;
 use A2aForge\Core\InMemoryTaskStore;
+use A2aForge\Core\Message;
 use A2aForge\Core\TaskExecutionService;
+use A2aForge\Core\TaskState;
 
 final class EchoExecutor implements AgentExecutorInterface
 {
-    public function execute(ExecutionRequest $request): ExecutionResult
+    public function execute(ExecutionRequest $request, ?ExecutionEventSink $events = null): ExecutionResult
     {
         return new ExecutionResult(
-            taskId: $request-&gt;taskId ?? '',
+            taskId: $request-&gt;taskId ?? 'echo-task',
             contextId: $request-&gt;message-&gt;contextId,
-            state: A2aTaskState::Completed,
-            messages: [A2aMessage::text($request-&gt;message-&gt;plainText(), $request-&gt;message-&gt;contextId)],
+            state: TaskState::Completed,
+            messages: [Message::text($request-&gt;message-&gt;plainText(), $request-&gt;message-&gt;contextId)],
         );
     }
 }
@@ -258,10 +259,10 @@ $service = new TaskExecutionService(
 );
 
 $result = $service-&gt;run(new ExecutionRequest(
-    message: A2aMessage::text('hello', 'ctx-1'),
+    message: Message::text('hello', 'ctx-1'),
     taskId: null,
 ));</code></pre>
-                <p class="example-note">This example uses the released <code>1.0.1</code> public APIs. <code>TaskExecutionService</code> handles task lifecycle, state transitions, and persistence — your executor only implements <code>AgentExecutorInterface::execute()</code>.</p>
+                <p class="example-note">This example uses the current <code>2.0.0</code> typed API: <code>Message</code>/<code>TaskState</code> replace the legacy <code>A2aMessage</code>/<code>A2aTaskState</code> models, and <code>AgentExecutorInterface::execute()</code> accepts an optional <code>ExecutionEventSink</code>. <code>TaskExecutionService</code> handles task lifecycle, state transitions, and persistence — your executor only implements <code>AgentExecutorInterface::execute()</code>.</p>
             </div>
         </section>
 
@@ -352,6 +353,11 @@ $result = $service-&gt;run(new ExecutionRequest(
                         <h3>Architecture</h3>
                         <p>Five-package design, dependency graph, and extension points.</p>
                         <a href="https://a2a-forge.github.io/php-sdk/concepts/architecture/" target="_blank" rel="noopener">Architecture →</a>
+                    </div>
+                    <div class="resource-card">
+                        <h3>Migration</h3>
+                        <p>Upgrade from 1.x to 2.0.0: typed models, breaking changes, and before/after examples.</p>
+                        <a href="https://a2a-forge.github.io/php-sdk/migration/1.x-to-2.0.0/" target="_blank" rel="noopener">Migration Guide →</a>
                     </div>
                     <div class="resource-card">
                         <h3>Contributing</h3>
