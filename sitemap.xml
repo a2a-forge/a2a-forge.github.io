@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <sitemap>
-        <loc>https://a2a-forge.github.io/sitemap-landing.xml</loc>
-    </sitemap>
-    <sitemap>
-        <loc>https://a2a-forge.github.io/php-sdk/sitemap.xml</loc>
-    </sitemap>
+  <sitemap>
+    <loc>https://a2a-forge.github.io/sitemap-landing.xml</loc>
+    <lastmod>2026-12-27</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://a2a-forge.github.io/php-sdk/sitemap.xml</loc>
+    <lastmod>2026-12-27</lastmod>
+  </sitemap>
 </sitemapindex>
