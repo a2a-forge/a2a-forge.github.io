@@ -19,11 +19,12 @@ A2A Forge is a protocol SDK, not a complete agent framework. It provides protoco
 | a2a-forge/client | Native JSON-RPC A2A protocol client | https://packagist.org/packages/a2a-forge/client | https://github.com/a2a-forge/client |
 | a2a-forge/storage-sqlite | Durable PDO-SQLite task store | https://packagist.org/packages/a2a-forge/storage-sqlite | https://github.com/a2a-forge/storage-sqlite |
 | a2a-forge/mezzio | Mezzio/PSR-15 server integration | https://packagist.org/packages/a2a-forge/mezzio | https://github.com/a2a-forge/mezzio |
+| a2a-forge/storage-postgresql | PostgreSQL/PDO task store — independent, not in 2.1.0 release | — | https://github.com/a2a-forge/storage-postgresql |
 
 ## Installation
 
 ```bash
-composer require a2a-forge/client:^2.0
+composer require a2a-forge/client:^2.1
 ```
 
 Installing `a2a-forge/client` automatically brings in `a2a-forge/client-http` and `a2a-forge/core`.

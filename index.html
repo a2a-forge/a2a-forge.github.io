@@ -98,7 +98,7 @@
                         <h2>Why A2A Forge</h2>
                         <p>AI agents should be able to talk to each other regardless of what framework, language, or internal architecture they use. Google's Agent2Agent (A2A) protocol provides that common language — but PHP applications need infrastructure to participate.</p>
                         <p>A2A Forge is that infrastructure. It is a protocol SDK, not a complete agent framework. It handles the protocol layer — message framing, task state transitions, Agent Card discovery, task lifecycle and artifact update delivery, and durable task storage — so your application can focus on agent behavior.</p>
-                        <p class="streaming-note"><strong>Streaming note:</strong> Streaming currently supports artifact updates. Conversational message streaming is not yet implemented.</p>
+                        <p class="streaming-note"><strong>Streaming note:</strong> Streaming uses synchronous execution followed by SSE replay from cursor 0 — not incremental live streaming. Conversational message streaming is not yet implemented.</p>
                         <p>Your agent execution can be implemented with deterministic business logic, existing services, external systems, LLM-powered executors, or any other agent framework. A2A Forge does not provide model intelligence and does not require a specific LLM provider.</p>
                     </div>
                 </div>
@@ -262,7 +262,7 @@ $result = $service-&gt;run(new ExecutionRequest(
     message: Message::text('hello', 'ctx-1'),
     taskId: null,
 ));</code></pre>
-                <p class="example-note">This example uses the current <code>2.0.0</code> typed API: <code>Message</code>/<code>TaskState</code> replace the legacy <code>A2aMessage</code>/<code>A2aTaskState</code> models, and <code>AgentExecutorInterface::execute()</code> accepts an optional <code>ExecutionEventSink</code>. <code>TaskExecutionService</code> handles task lifecycle, state transitions, and persistence — your executor only implements <code>AgentExecutorInterface::execute()</code>.</p>
+                <p class="example-note">This example uses the current <code>2.1.0</code> typed API: <code>Message</code>/<code>TaskState</code> replace the legacy <code>A2aMessage</code>/<code>A2aTaskState</code> models, and <code>AgentExecutorInterface::execute()</code> accepts an optional <code>ExecutionEventSink</code>. <code>TaskExecutionService</code> handles task lifecycle, state transitions, and persistence — your executor only implements <code>AgentExecutorInterface::execute()</code>.</p>
             </div>
         </section>
 
@@ -329,6 +329,16 @@ $result = $service-&gt;run(new ExecutionRequest(
                             <a class="btn btn-small" href="https://packagist.org/packages/a2a-forge/mezzio" target="_blank" rel="noopener">Packagist</a>
                             <a class="btn btn-small" href="https://a2a-forge.github.io/php-sdk/packages/mezzio/" target="_blank" rel="noopener">Docs</a>
                             <a class="btn btn-small" href="https://github.com/a2a-forge/mezzio" target="_blank" rel="noopener">GitHub</a>
+                        </div>
+                    </div>
+                    <div class="package-item independent">
+                        <div class="package-info">
+                            <h3>a2a-forge/storage-postgresql</h3>
+                            <p>PostgreSQL/PDO task store — independent package, not included in the 2.1.0 release.</p>
+                            <span class="package-meta">Independent · Depends on core · ext-pdo, ext-pdo_pgsql</span>
+                        </div>
+                        <div class="package-links">
+                            <a class="btn btn-small" href="https://github.com/a2a-forge/storage-postgresql" target="_blank" rel="noopener">GitHub</a>
                         </div>
                     </div>
                 </div>
