@@ -98,7 +98,7 @@
                         <h2>Why A2A Forge</h2>
                         <p>AI agents should be able to talk to each other regardless of what framework, language, or internal architecture they use. Google's Agent2Agent (A2A) protocol provides that common language — but PHP applications need infrastructure to participate.</p>
                         <p>A2A Forge is that infrastructure. It is a protocol SDK, not a complete agent framework. It handles the protocol layer — message framing, task state transitions, Agent Card discovery, task lifecycle and artifact update delivery, and durable task storage — so your application can focus on agent behavior.</p>
-                        <p class="streaming-note"><strong>Streaming note:</strong> Streaming uses synchronous execution followed by SSE replay from cursor 0 — not incremental live streaming. Conversational message streaming is not yet implemented.</p>
+                        <p class="streaming-note"><strong>Streaming support:</strong> Supports task execution with Server-Sent Events (SSE) and artifact updates. Incremental live streaming and conversational message streaming are not currently supported.</p>
                         <p>Your agent execution can be implemented with deterministic business logic, existing services, external systems, LLM-powered executors, or any other agent framework. A2A Forge does not provide model intelligence and does not require a specific LLM provider.</p>
                     </div>
                 </div>
@@ -213,8 +213,8 @@
             <div class="container">
                 <h2>Get Started</h2>
                 <p>Install the packages you need through Composer. Each package resolves its transitive dependencies automatically.</p>
-                <pre><code>composer require a2a-forge/client:^2.0</code></pre>
-                <p>Installing <code>a2a-forge/client</code> automatically brings in <code>a2a-forge/client-http</code> and <code>a2a-forge/core</code>.</p>
+                <pre><code>composer require a2a-forge/mezzio:^2.1</code></pre>
+                <p>Installing <code>a2a-forge/mezzio</code> automatically brings in <code>a2a-forge/client</code>, <code>a2a-forge/client-http</code>, and <code>a2a-forge/core</code>.</p>
                 <div class="get-started-links">
                     <a class="btn btn-primary" href="https://a2a-forge.github.io/php-sdk/getting-started/" target="_blank" rel="noopener">Installation Guide</a>
                     <a class="btn btn-outline" href="https://a2a-forge.github.io/php-sdk/getting-started/quick-start/" target="_blank" rel="noopener">Quick Start</a>
